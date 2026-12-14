@@ -1768,16 +1768,16 @@ p {
   font-size: 0.875rem;
 }
 
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
 .form-group input:focus-visible,
 .form-group textarea:focus-visible {
   outline: none;
   border-color: hsl(var(--ring));
   box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 120px;
 }
 
 /* Form validation styles */
@@ -1956,16 +1956,16 @@ p {
   max-width: none; /* Remove any max-width constraints */
 }
 
+.contact-form .form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
 .contact-form .form-group input:focus-visible,
 .contact-form .form-group textarea:focus-visible {
   outline: none;
   border-color: hsl(var(--ring));
   box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
-}
-
-.contact-form .form-group textarea {
-  resize: vertical;
-  min-height: 120px;
 }
 
 .contact-form .btn {
