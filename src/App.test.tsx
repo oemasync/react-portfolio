@@ -1,9 +1,14 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 
-test("renders learn react link", () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test("renders portfolio hero and sections", () => {
+  render(
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>,
+  );
+  expect(screen.getAllByText("Omar Minaya").length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/Full Stack Developer/i).length).toBeGreaterThan(0);
 });
