@@ -1343,6 +1343,12 @@ p {
 }
 
 /* Certifications section styles */
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-6);
+}
+
 .certification-card {
   transition:
     transform var(--transition-normal),

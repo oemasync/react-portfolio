@@ -21,7 +21,7 @@ interface SEOProps {
   excludeDefaultStructuredData?: boolean;
 }
 
-const SEO: React.FC<SEOProps> = ({
+const SeoHead: React.FC<SEOProps> = ({
   title,
   description,
   keywords,
@@ -94,7 +94,7 @@ const SEO: React.FC<SEOProps> = ({
   );
 };
 
-export default SEO;
+export default SeoHead;
 
 // Re-export for convenience
 export type { SEOProps };
