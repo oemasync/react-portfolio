@@ -71,14 +71,15 @@ const SEO: React.FC<SEOProps> = ({
       <title>{seoData.title}</title>
 
       {/* Meta tags */}
-      {metaTags.map((tag, index) => (
-        <meta key={index} {...tag} />
-      ))}
+      {metaTags.map((tag) => {
+        const key = tag.name ?? tag.property ?? tag.content;
+        return <meta key={key} {...tag} />;
+      })}
 
       {/* Structured data */}
-      {allStructuredData.map((data, index) => (
+      {allStructuredData.map((data) => (
         <script
-          key={index}
+          key={(data as { "@type"?: string })["@type"] ?? JSON.stringify(data)}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
         />

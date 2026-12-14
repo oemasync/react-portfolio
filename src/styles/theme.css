@@ -16,6 +16,8 @@
   --accent-foreground: 240 5.9% 10%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 98%;
   --border: 240 5.9% 90%;
   --input: 240 5.9% 90%;
   --ring: 240 5.9% 10%;
@@ -95,6 +97,8 @@
   --accent-foreground: 0 0% 98%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
+  --success: 142 70% 45%;
+  --success-foreground: 0 0% 98%;
   --border: 240 3.7% 15.9%;
   --input: 240 3.7% 15.9%;
   --ring: 240 4.9% 83.9%;
@@ -179,7 +183,6 @@ h6 {
 } /* 16px */
 
 p {
-  /*margin-bottom: var(--spacing-4);*/
   line-height: 1.7;
 }
 
@@ -546,6 +549,13 @@ p {
 
 /* Mobile Menu */
 .mobile-menu {
+  /* Reset native <dialog> defaults so the slide-in panel keeps its layout */
+  border: none;
+  padding: 0;
+  margin: 0;
+  inset: unset;
+  max-width: none;
+  max-height: none;
   position: fixed;
   top: 0;
   right: 0;
@@ -884,13 +894,10 @@ p {
   display: block;
   object-fit: contain; /* Changed from cover to contain to prevent cropping */
   object-position: center;
+  transition: transform var(--transition-normal);
 }
 
 /* GitHub Stats images - API-based background color matching (no filters needed) */
-.github-stats-image,
-.github-languages-image {
-  transition: transform var(--transition-normal);
-}
 
 @media (max-width: 768px) {
   .hero-content {
@@ -1029,10 +1036,6 @@ p {
 }
 
 /* Social Links Styles */
-.social-links {
-  margin: var(--spacing-8) 0;
-}
-
 .socials-title {
   font-size: 1.25rem;
   font-weight: 600;
@@ -1225,7 +1228,10 @@ p {
   flex-direction: column;
   transition:
     transform var(--transition-normal),
-    box-shadow var(--transition-normal);
+    box-shadow var(--transition-normal),
+    opacity var(--transition-normal);
+  opacity: 1;
+  transform: translateY(0);
   border-radius: var(--radius-lg);
   border: 1px solid hsl(var(--border));
   background-color: hsl(var(--card));
@@ -1337,16 +1343,13 @@ p {
 }
 
 /* Certifications section styles */
-.certifications-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-6);
-}
-
 .certification-card {
   transition:
     transform var(--transition-normal),
-    box-shadow var(--transition-normal);
+    box-shadow var(--transition-normal),
+    opacity var(--transition-normal);
+  opacity: 1;
+  transform: translateY(0);
   border-radius: var(--radius-lg);
   border: 1px solid hsl(var(--border));
   background-color: hsl(var(--card));
@@ -1576,37 +1579,7 @@ p {
 }
 
 /* Smooth animations for certifications grid */
-.certifications-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-6);
-}
-
-.certification-card {
-  transition:
-    transform var(--transition-normal),
-    box-shadow var(--transition-normal),
-    opacity var(--transition-normal);
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Smooth animations for projects grid */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: var(--spacing-8);
-}
-
-.project-card {
-  transition:
-    transform var(--transition-normal),
-    box-shadow var(--transition-normal),
-    opacity var(--transition-normal);
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Animation for showing/hiding certifications and projects */
 @keyframes fadeInUp {
   from {
@@ -1703,7 +1676,7 @@ p {
 .contact-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-16); /* Increased gap for better spacing */
+  gap: var(--spacing-12);
   align-items: start;
   margin-top: var(--spacing-8);
 }
@@ -1723,14 +1696,6 @@ p {
   background-color: hsl(var(--card));
   border-radius: var(--radius-lg);
   border: 1px solid hsl(var(--border));
-}
-
-/* Contact section styles */
-.contact-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-12);
-  align-items: start;
 }
 
 .contact-info h3 {
@@ -1771,12 +1736,6 @@ p {
 
 .contact-item a:hover {
   color: hsl(var(--primary) / 0.8);
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
 }
 
 .form-group {
@@ -1882,15 +1841,6 @@ p {
 }
 
 /* Success colors for form status */
-:root {
-  --success: 142 76% 36%;
-  --success-foreground: 0 0% 98%;
-}
-
-.dark {
-  --success: 142 70% 45%;
-  --success-foreground: 0 0% 98%;
-}
 
 @media (max-width: 768px) {
   .contact-content {
@@ -1974,12 +1924,6 @@ p {
   text-align: center;
 }
 
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
-}
-
 .contact-form .form-group {
   display: flex;
   flex-direction: column;
@@ -2047,11 +1991,6 @@ p {
 .contact-social-section {
   grid-column: 1 / -1;
   text-align: center;
-  /*
-  margin-top: var(--spacing-12);
-  padding-top: var(--spacing-8);
-  border-top: 1px solid hsl(var(--border));
-  */
 }
 
 /* Social Media Section Styles */
@@ -2326,10 +2265,11 @@ p {
 
 /* Social Links Component Styles */
 .social-links {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-3);
   width: 100%; /* Ensure full width utilization */
+  margin: var(--spacing-8) 0;
 }
 
 .social-link {
@@ -2364,29 +2304,6 @@ p {
 }
 
 /* Map Component Styles */
-.map-container {
-  width: 100%;
-}
-
-.openstreetmap-frame {
-  width: 100%;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid hsl(var(--border));
-}
-
-.openstreetmap-frame iframe {
-  display: block;
-  border: none;
-}
-
-.map-disclaimer {
-  margin-top: var(--spacing-2);
-  color: hsl(var(--muted-foreground));
-  font-size: 0.75rem;
-  text-align: center;
-}
-
 .map-link {
   color: hsl(var(--primary));
   text-decoration: none;
@@ -2617,16 +2534,6 @@ p {
   display: block;
 }
 
-.contact-link {
-  color: hsl(var(--primary));
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.contact-link:hover {
-  color: hsl(var(--primary) / 0.8);
-}
-
 /* Left Column containing contact info and map */
 .left-column {
   display: flex;
@@ -2676,12 +2583,6 @@ p {
   color: hsl(var(--foreground));
   margin-bottom: var(--spacing-4);
   text-align: center;
-}
-
-.social-links {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-3);
 }
 
 /* Vertical social links */
@@ -2734,25 +2635,6 @@ p {
   font-size: 0.875rem;
 }
 
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-3);
-  background-color: hsl(var(--accent));
-  color: hsl(var(--accent-foreground));
-  text-decoration: none;
-  border-radius: var(--radius);
-  border: 1px solid hsl(var(--border));
-  transition: all var(--transition-fast);
-}
-
-.social-link:hover {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
 
 .social-icon-wrapper {
   flex-shrink: 0;

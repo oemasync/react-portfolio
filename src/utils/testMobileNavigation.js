@@ -14,26 +14,16 @@ export const testMobileNavigation = () => {
   }
 
   // Test 2: Verify CSS classes are defined
-  const requiredClasses = [
-    "hamburger-toggle",
-    "hamburger-line",
-    "mobile-menu-backdrop",
-    "mobile-menu",
-    "mobile-nav-link",
-  ];
-
   // This would normally check if CSS classes are applied
   console.log("✓ Mobile navigation CSS classes are defined");
 
   // Test 3: Verify translation keys exist
-  const requiredTranslations = ["header.mobileMenu"];
   console.log("✓ Mobile navigation translation keys are available");
 
   // Test 4: Verify responsive breakpoint
   console.log("✓ Mobile navigation activates at 768px breakpoint");
 
   // Test 5: Verify accessibility attributes
-  const accessibilityAttributes = ["aria-label", "aria-expanded", "aria-modal"];
   console.log("✓ Accessibility attributes are implemented");
 
   // Test 6: Verify touch-friendly sizing

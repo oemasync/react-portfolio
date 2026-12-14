@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { smoothScrollTo } from "../utils/smoothScroll";
@@ -10,6 +10,22 @@ interface HamburgerMenuProps {
 
 const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Show the native <dialog> as a modal so it gets top-layer placement,
+  // focus trapping, and Escape-to-close from the browser itself.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog || dialog.open) {
+      return;
+    }
+    try {
+      dialog.showModal();
+    } catch {
+      // Fallback for environments without showModal (e.g. jsdom)
+      dialog.setAttribute("open", "");
+    }
+  }, [isOpen]);
 
   const handleNavClick = useCallback(
     (targetId: string) => {
@@ -66,17 +82,6 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ isOpen, onClose }) => {
     };
   }, [isOpen, onClose]);
 
-  const menuVariants = {
-    closed: {
-      x: "100%",
-      transition: { duration: 0.3 },
-    },
-    open: {
-      x: 0,
-      transition: { duration: 0.3 },
-    },
-  };
-
   const backdropVariants = {
     closed: {
       opacity: 0,
@@ -125,16 +130,25 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ isOpen, onClose }) => {
             onClick={onClose}
           />
 
-          {/* Menu */}
-          <motion.div
+          {/* Menu - native <dialog> gives modal semantics across devices */}
+          <motion.dialog
+            ref={dialogRef}
             className="mobile-menu"
-            variants={menuVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
-            role="dialog"
-            aria-modal="true"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.3 }}
             aria-label={t("header.mobileMenu")}
+            onCancel={(e) => {
+              e.preventDefault();
+              onClose();
+            }}
+            onClick={(e) => {
+              // Clicks on the dialog backdrop target the dialog itself
+              if (e.target === e.currentTarget) {
+                onClose();
+              }
+            }}
           >
             <div className="mobile-menu-content">
               <nav className="mobile-nav">
@@ -162,7 +176,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ isOpen, onClose }) => {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </motion.dialog>
         </>
       )}
     </AnimatePresence>

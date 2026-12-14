@@ -52,7 +52,7 @@ const ContactPanel: React.FC = () => {
       } else {
         setSubmitStatus("error");
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -124,8 +124,7 @@ const ContactPanel: React.FC = () => {
             >
               {isSubmitting ? (
                 <>
-                  <span className="spinner"></span>
-                  Sending...
+                  <span className="spinner" />{" Sending..."}
                 </>
               ) : (
                 "Send Message"

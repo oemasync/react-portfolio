@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import BackToTop from "./BackToTop";
-import SEO from "./SEO";
+import SeoHead from "./SEO";
 import { ThemeProvider } from "../contexts/ThemeContext";
 import { DataProvider } from "../contexts/DataContext";
 import {
@@ -42,7 +42,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <DataProvider>
         <ThemeProvider>
           <div className="layout">
-            <SEO />
+            <SeoHead />
             <Header />
             <main className="main-content">
               <motion.div

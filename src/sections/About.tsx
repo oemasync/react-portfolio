@@ -1,6 +1,5 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useData } from "../contexts/DataContext";
 import AnimatedSection from "../components/AnimatedSection";
 import { motion } from "framer-motion";
 import {
@@ -11,7 +10,6 @@ import {
 
 const About: React.FC = () => {
   const { t } = useTranslation();
-  const { profile } = useData();
   const skills = [
     "React",
     "TypeScript",
@@ -40,9 +38,9 @@ const About: React.FC = () => {
                 whileInView="show"
                 viewport={{ once: true, margin: "-20px" }}
               >
-                {skills.map((skill, index) => (
+                {skills.map((skill) => (
                   <motion.span
-                    key={index}
+                    key={skill}
                     className="skill-tag"
                     variants={withReducedMotion(staggerItemVariants)}
                   >

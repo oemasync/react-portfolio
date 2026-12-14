@@ -4,7 +4,7 @@ import { Project } from "../types";
 import { useData } from "../contexts/DataContext";
 import AnimatedSection from "../components/AnimatedSection";
 import AnimatedButton from "../components/AnimatedButton";
-import SEO from "../components/SEO";
+import SeoHead from "../components/SEO";
 import { motion } from "framer-motion";
 import {
   staggerContainerVariants,
@@ -60,7 +60,7 @@ const Projects: React.FC = () => {
 
   return (
     <>
-      <SEO
+      <SeoHead
         title={`Projects - ${profile.basics.name} Portfolio`}
         description={`Explore ${profile.basics.name}'s portfolio projects including React applications, full-stack development, and TypeScript projects.`}
         keywords={[
@@ -130,8 +130,8 @@ const Projects: React.FC = () => {
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-description">{project.description}</p>
                   <div className="project-technologies">
-                    {project.technologies.map((tech, index) => (
-                      <span key={index} className="tech-tag">
+                    {project.technologies.map((tech) => (
+                      <span key={tech} className="tech-tag">
                         {tech}
                       </span>
                     ))}

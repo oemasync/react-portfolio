@@ -1,4 +1,4 @@
-import React, { createContext, useContext, ReactNode } from "react";
+import React, { createContext, useContext, useMemo, ReactNode } from "react";
 import profileData from "../data/profile.json";
 
 export interface ProfileData {
@@ -103,8 +103,12 @@ interface DataProviderProps {
 }
 
 export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
+  const value = useMemo<DataContextType>(
+    () => ({ profile: profileData as ProfileData }),
+    [],
+  );
   return (
-    <DataContext.Provider value={{ profile: profileData as ProfileData }}>
+    <DataContext.Provider value={value}>
       {children}
     </DataContext.Provider>
   );

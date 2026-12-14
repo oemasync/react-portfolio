@@ -63,10 +63,9 @@
     <script>
       // Polyfill for :focus-visible in older browsers
       (function () {
-        // Check if :focus-visible is supported
-        try {
-          document.querySelector(":focus-visible");
-        } catch (error) {
+        // Check if :focus-visible is supported (CSS.supports avoids
+        // throwing/catching an exception just to detect support)
+        if (!window.CSS || !CSS.supports("selector(:focus-visible)")) {
           // Add class when keyboard is used for navigation
           document.addEventListener("keydown", function () {
             document.body.classList.add("keyboard-navigation");

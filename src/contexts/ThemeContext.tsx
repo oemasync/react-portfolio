@@ -3,6 +3,8 @@ import React, {
   useContext,
   useState,
   useEffect,
+  useMemo,
+  useCallback,
   ReactNode,
 } from "react";
 import { ThemeContextType } from "../types";
@@ -35,18 +37,25 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     }
   }, [isDarkMode]);
 
-  const toggleTheme = () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
+  const toggleTheme = useCallback(() => {
+    setIsDarkMode((prev) => {
+      const newTheme = !prev;
 
-    // Track theme toggle
-    if (!isDevelopmentMode()) {
-      trackThemeToggle(newTheme ? "dark" : "light");
-    }
-  };
+      // Track theme toggle
+      if (!isDevelopmentMode()) {
+        trackThemeToggle(newTheme ? "dark" : "light");
+      }
+      return newTheme;
+    });
+  }, []);
+
+  const value = useMemo<ThemeContextType>(
+    () => ({ isDarkMode, toggleTheme }),
+    [isDarkMode, toggleTheme],
+  );
 
   return (
-    <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

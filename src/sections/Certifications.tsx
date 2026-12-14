@@ -4,7 +4,7 @@ import { useData } from "../contexts/DataContext";
 import CertificationCard from "../components/CertificationCard";
 import AnimatedSection from "../components/AnimatedSection";
 import AnimatedButton from "../components/AnimatedButton";
-import SEO from "../components/SEO";
+import SeoHead from "../components/SEO";
 import { motion } from "framer-motion";
 import {
   staggerContainerVariants,
@@ -39,7 +39,7 @@ const Certifications: React.FC = () => {
 
   return (
     <>
-      <SEO
+      <SeoHead
         title={`Certifications - ${profile.basics.name} Portfolio`}
         description={`View ${profile.basics.name}'s  certifications including CompTIA A+, Tech+, ITF+, Full Stack Development, and Microsoft certifications.`}
         keywords={[

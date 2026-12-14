@@ -70,8 +70,8 @@ const CertificationCard: React.FC<CertificationCardProps> = ({
         {/* Skills Bubbles */}
         {certification.skills && certification.skills.length > 0 && (
           <div className="certification-skills">
-            {certification.skills.map((skill, index) => (
-              <span key={index} className="skill-bubble">
+            {certification.skills.map((skill) => (
+              <span key={skill} className="skill-bubble">
                 {skill}
               </span>
             ))}

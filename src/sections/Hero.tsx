@@ -5,7 +5,7 @@ import { useData } from "../contexts/DataContext";
 import { useTheme } from "../contexts/ThemeContext";
 import AnimatedSection from "../components/AnimatedSection";
 import AnimatedButton from "../components/AnimatedButton";
-import SEO from "../components/SEO";
+import SeoHead from "../components/SEO";
 
 const Hero: React.FC = () => {
   const { t } = useTranslation();
@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
 
   return (
     <>
-      <SEO
+      <SeoHead
         title={`${profile.basics.name} - ${profile.basics.headline} Portfolio`}
         description={`Welcome to the portfolio of ${profile.basics.name}, ${profile.basics.headline} based in ${profile.basics.location}. Specializing in React, TypeScript, and full-stack development.`}
         keywords={[
